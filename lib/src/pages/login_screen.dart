@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_api_part2/src/controller/auth_controller.dart';
+import 'package:flutter_application_api_part2/src/controller/logIn_controller.dart';
 import 'package:get/get.dart';
 
-class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+class LoginScreen extends StatelessWidget {
+  LoginScreen({super.key});
+
+  AuthController authController = Get.put(AuthController());
+
+  final TextEditingController usernameController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  LoginController loginController = Get.put(LoginController());
 
   @override
   Widget build(BuildContext context) {
@@ -89,34 +98,45 @@ class HomeScreen extends StatelessWidget {
 
                   SizedBox(height: 20),
 
-                  TextField(
-                    decoration: InputDecoration(
-                      labelStyle: TextStyle(color: Color(0xff9AEDEA)),
-                      labelText: 'Password',
-                      prefixIcon: Icon(Icons.lock, color: Color(0xff9AEDEA)),
-                      suffixIcon: Icon(
-                        Icons.visibility,
-                        color: Color(0xff9AEDEA),
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(
-                          color: Color(0xff9AEDEA),
-                          width: 2,
+                  Obx(
+                    () => TextField(
+                      obscureText: loginController.isSelected.value,
+                      decoration: InputDecoration(
+                        labelStyle: TextStyle(color: Color(0xff9AEDEA)),
+                        labelText: 'Password',
+                        prefixIcon: Icon(Icons.lock, color: Color(0xff9AEDEA)),
+                        suffixIcon: IconButton(
+                          onPressed: () {
+                            loginController.isSelected.value =
+                                !loginController.isSelected.value;
+                          },
+                          icon: Icon(
+                            loginController.isSelected.value
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Color(0xff9AEDEA),
+                          ),
                         ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(
-                          color: Color(0xff9AEDEA),
-                          width: 2,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(
+                            color: Color(0xff9AEDEA),
+                            width: 2,
+                          ),
                         ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(
-                          color: Color(0xff9AEDEA),
-                          width: 2,
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(
+                            color: Color(0xff9AEDEA),
+                            width: 2,
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(
+                            color: Color(0xff9AEDEA),
+                            width: 2,
+                          ),
                         ),
                       ),
                     ),
