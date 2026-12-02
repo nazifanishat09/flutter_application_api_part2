@@ -141,9 +141,12 @@ class LoginScreen extends StatelessWidget {
                   SizedBox(height: 50),
 
                   // 👉👉👉👉👉👉👉👉 log in button
-                  Obx(()=> InkWell(
+                  Obx(
+                    () => InkWell(
                       onTap: () {
-                        authController.isLoading.value;
+                        authController.isLoading.value
+                            ? null
+                            : authController.login();
                       },
                       child: Container(
                         height: 50,
@@ -155,18 +158,28 @@ class LoginScreen extends StatelessWidget {
                             end: Alignment.bottomRight,
                           ),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Color(0xff9AEDEA), width: 2),
-                        ),
-                        child: Center(
-                          child: Text(
-                            'Login',
-                            style: TextStyle(
-                              color: Color(0xffFFFFFF),
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          border: Border.all(
+                            color: Color(0xff9AEDEA),
+                            width: 2,
                           ),
                         ),
+                        child: authController.isLoading.value
+                            ? Padding(
+                                padding: const EdgeInsets.all(30),
+                                child: CircularProgressIndicator(
+                                  backgroundColor: Colors.white,
+                                ),
+                              )
+                            : Center(
+                                child: Text(
+                                  'Login',
+                                  style: TextStyle(
+                                    color: Color(0xffFFFFFF),
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
                       ),
                     ),
                   ),
