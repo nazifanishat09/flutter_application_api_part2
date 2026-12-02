@@ -1,65 +1,51 @@
-
 import 'package:flutter/material.dart';
-import 'package:flutter_application_api_part2/src/model/models/login_model.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_application_api_part2/src/pages/home_screen.dart';
 import 'package:flutter_application_api_part2/src/service/auth_service.dart';
 import 'package:get/get.dart';
-
 
 class AuthController extends GetxController {
   final AuthService authService = AuthService();
 
+  //Text Field
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
 
-  var isLoading = false.obs;
-
-  var user = Rxn<LoginModel>();
+  RxBool isLoading = false.obs;
+  RxBool isVisibility = false.obs;
 
   Future<void> login() async {
-    final username = usernameController.text.trim();
-    final password = passwordController.text.trim();
+    String username = usernameController.text.trim();
+    String password = passwordController.text.trim();
 
     if (username.isEmpty || password.isEmpty) {
       Get.snackbar(
-        'Error',
-        'Please enter username and password',
+        backgroundColor: Colors.red,
+        'Warning',
+        'Please Enter Your Username and Password',
+        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
-
     try {
       isLoading.value = true;
 
-      final result = await authService.login(
-        username: username,
-        password: password,
-      );
+      final user = await authService.login(username, password);
 
-      user.value = result;
+      Get.off(HomeScreen());
 
       Get.snackbar(
-        'Success',
-        'Login successful',
+        'Login Success',
+        'Wellcome your Home Page',
         backgroundColor: Colors.green,
-        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
       );
-
     } catch (e) {
-      Get.snackbar(
-        'Login Failed',
-        e.toString().replaceFirst('Exception: ', ''),
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
-    } finally {
-      isLoading.value = false;
+      throw Exception(e);
     }
   }
 
-  @override
-  void onClose() {
-    usernameController.dispose();
-    passwordController.dispose();
-    super.onClose();
+  void togglePass() {
+    isVisibility.value =! isVisibility.value;
   }
 }

@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_api_part2/src/controller/auth_controller.dart';
-import 'package:flutter_application_api_part2/src/controller/logIn_controller.dart';
 import 'package:get/get.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
   AuthController authController = Get.put(AuthController());
-
-  final TextEditingController usernameController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-
-  LoginController loginController = Get.put(LoginController());
 
   @override
   Widget build(BuildContext context) {
@@ -66,8 +60,10 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 40),
+                  // 👉👉👉👉👉👉👉👉username Text field
 
                   TextField(
+                    controller: authController.usernameController,
                     decoration: InputDecoration(
                       labelStyle: TextStyle(color: Color(0xff9AEDEA)),
                       labelText: 'Username',
@@ -98,22 +94,23 @@ class LoginScreen extends StatelessWidget {
 
                   SizedBox(height: 20),
 
+                  // 👉👉👉👉👉👉👉👉password Text field
                   Obx(
                     () => TextField(
-                      obscureText: loginController.isSelected.value,
+                      controller: authController.passwordController,
+                      obscureText: !authController.isVisibility.value,
                       decoration: InputDecoration(
                         labelStyle: TextStyle(color: Color(0xff9AEDEA)),
                         labelText: 'Password',
                         prefixIcon: Icon(Icons.lock, color: Color(0xff9AEDEA)),
                         suffixIcon: IconButton(
                           onPressed: () {
-                            loginController.isSelected.value =
-                                !loginController.isSelected.value;
+                            authController.togglePass();
                           },
                           icon: Icon(
-                            loginController.isSelected.value
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+                            authController.isVisibility.value
+                                ? Icons.visibility
+                                : Icons.visibility_off,
                             color: Color(0xff9AEDEA),
                           ),
                         ),
@@ -143,26 +140,31 @@ class LoginScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 50),
 
-                  InkWell(
-                    child: Container(
-                      height: 50,
-                      width: Get.width,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [Color(0xff1c1364), Color(0xff005d9a)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                  // 👉👉👉👉👉👉👉👉 log in button
+                  Obx(()=> InkWell(
+                      onTap: () {
+                        authController.isLoading.value;
+                      },
+                      child: Container(
+                        height: 50,
+                        width: Get.width,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [Color(0xff1c1364), Color(0xff005d9a)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Color(0xff9AEDEA), width: 2),
                         ),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Color(0xff9AEDEA), width: 2),
-                      ),
-                      child: Center(
-                        child: Text(
-                          'Login',
-                          style: TextStyle(
-                            color: Color(0xffFFFFFF),
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
+                        child: Center(
+                          child: Text(
+                            'Login',
+                            style: TextStyle(
+                              color: Color(0xffFFFFFF),
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),

@@ -1,1 +1,1 @@
-final baseUrl  = 'https://dummyjson.com';
+final BaseUrl  = 'https://dummyjson.com';
